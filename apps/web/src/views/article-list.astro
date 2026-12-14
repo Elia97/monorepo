@@ -1,0 +1,54 @@
+---
+import { buttonVariants } from '@monorepo/ui'
+import PublishedDate from '@/components/published-date.astro'
+import type { ArticlePage } from '@/lib/articles'
+import { excerpt } from '@/lib/format'
+import { articlePath, articlesPath } from '@/lib/site'
+
+interface Props {
+  page: ArticlePage
+}
+
+const { page } = Astro.props
+const previous = page.page > 1 ? articlesPath(page.page - 1) : null
+const next = page.page * page.perPage < page.total ? articlesPath(page.page + 1) : null
+---
+
+<h1 class="font-semibold text-3xl">Articoli</h1>
+{
+  page.items.length === 0 ? (
+    <p class="mt-8 text-muted-foreground">Nessun articolo pubblicato.</p>
+  ) : (
+    <ul class="mt-8 flex flex-col gap-8">
+      {page.items.map((article) => (
+        <li>
+          <article class="flex flex-col gap-1">
+            <h2 class="font-semibold text-xl">
+              <a href={articlePath(article.id)} class="hover:underline">
+                {article.title}
+              </a>
+            </h2>
+            <PublishedDate publishedAt={article.publishedAt} />
+            <p class="text-muted-foreground">{excerpt(article.body)}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  )
+}
+{
+  (previous || next) && (
+    <nav aria-label="Paginazione" class="mt-10 flex gap-2">
+      {previous && (
+        <a href={previous} rel="prev" class={buttonVariants({ variant: 'outline' })}>
+          Pagina precedente
+        </a>
+      )}
+      {next && (
+        <a href={next} rel="next" class={buttonVariants({ variant: 'outline', className: 'ml-auto' })}>
+          Pagina successiva
+        </a>
+      )}
+    </nav>
+  )
+}

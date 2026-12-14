@@ -1,0 +1,15 @@
+---
+import MainLayout from '@/layouts/main.astro'
+import { readPublishedArticle } from '@/lib/articles'
+import { excerpt } from '@/lib/format'
+import { articlePath } from '@/lib/site'
+import ArticleView from '@/views/article.astro'
+
+const { id } = Astro.params
+const article = id ? await readPublishedArticle(id) : null
+if (!article) return new Response(null, { status: 404 })
+---
+
+<MainLayout title={article.title} description={excerpt(article.body)} path={articlePath(article.id)}>
+  <ArticleView article={article} />
+</MainLayout>

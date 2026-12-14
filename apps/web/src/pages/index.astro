@@ -1,0 +1,13 @@
+---
+import MainLayout from '@/layouts/main.astro'
+import { readPublishedPage } from '@/lib/articles'
+import { articlesPath, SITE } from '@/lib/site'
+import ArticleList from '@/views/article-list.astro'
+
+const page = await readPublishedPage(Astro.url.searchParams.get('page'))
+if (!page) return new Response(null, { status: 404 })
+---
+
+<MainLayout description={SITE.description} path={articlesPath(page.page)}>
+  <ArticleList page={page} />
+</MainLayout>

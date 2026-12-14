@@ -1,0 +1,23 @@
+---
+import PublishedDate from '@/components/published-date.astro'
+import type { PublishedArticle } from '@/lib/articles'
+
+interface Props {
+  article: PublishedArticle
+}
+
+const { article } = Astro.props
+---
+
+<article class="flex flex-col gap-6">
+  <header class="flex flex-col gap-2">
+    <h1 class="font-semibold text-3xl">{article.title}</h1>
+    <PublishedDate publishedAt={article.publishedAt} />
+  </header>
+  {
+    article.imageUrl && (
+      <img src={article.imageUrl} alt="" fetchpriority="high" class="aspect-video w-full rounded-lg object-cover" />
+    )
+  }
+  <div class="whitespace-pre-line leading-relaxed">{article.body}</div>
+</article>

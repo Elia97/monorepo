@@ -1,0 +1,47 @@
+name: monorepo
+
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    # Credenziali in chiaro perché questo database non esiste fuori da localhost: la porta è
+    # pubblicata sull'host e nient'altro. Quelle vere stanno in .env, che non è tracciato.
+    environment:
+      POSTGRES_USER: monorepo
+      POSTGRES_PASSWORD: monorepo
+      POSTGRES_DB: monorepo
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    # Postgres accetta connessioni qualche secondo dopo l'avvio del container: `up --wait` aspetta questo controllo.
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U monorepo -d monorepo']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # Lo storage S3 dello sviluppo: le stesse chiavi di prova di .env.example, che valgono solo qui.
+  # Il bucket lo crea `pnpm run storage:init`, non il container.
+  rustfs:
+    image: rustfs/rustfs:1.0.4
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: monorepo
+      RUSTFS_SECRET_KEY: monorepo-sviluppo
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - rustfs-data:/data
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:9000/health']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  postgres-data:
+  rustfs-data:

@@ -1,0 +1,53 @@
+{
+  "name": "monorepo",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "docker compose up -d --wait && pnpm -r --parallel dev",
+    "dev:stop": "docker compose down",
+    "build": "pnpm -r build",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "check": "biome check --write .",
+    "biome:fix": "biome check --write --no-errors-on-unmatched",
+    "typecheck": "tsc -b",
+    "check:astro": "pnpm --filter @monorepo/web run check:astro",
+    "test": "TZ=UTC vitest run --coverage",
+    "test:watch": "TZ=UTC vitest",
+    "test:integration": "TZ=UTC vitest run --project node integration.test",
+    "check:deadcode": "fallow dead-code",
+    "check:health": "fallow health --complexity",
+    "check:comments": "officina check comments --strict",
+    "check:language": "officina check language",
+    "check:routes": "officina check routes",
+    "check:roadmap": "officina check roadmap",
+    "audit:diff": "fallow audit --coverage coverage/coverage-final.json",
+    "review": "fallow review --brief",
+    "doctor": "officina doctor",
+    "gate": "officina gate",
+    "db:generate": "pnpm --filter @monorepo/api db:generate",
+    "db:migrate": "pnpm --filter @monorepo/api db:migrate",
+    "db:seed": "pnpm --filter @monorepo/api db:seed",
+    "storage:init": "pnpm --filter @monorepo/api storage:init",
+    "worker": "pnpm --filter @monorepo/api worker",
+    "ci": "biome ci --error-on-warnings . && pnpm run typecheck && pnpm run check:astro && pnpm run check:deadcode && pnpm run check:language && pnpm run check:routes && pnpm run check:roadmap && pnpm run check:comments && pnpm run doctor && pnpm run test && pnpm run check:health",
+    "prepare": "lefthook install --reset-hooks-path || true"
+  },
+  "packageManager": "pnpm@11.22.0+sha512.1ff870c4c6133dfd88fb2afc46dd13d47f09c9794b438c6fdb47ca98caf3bc16381ee0be93a091b8e3824cf01f889f46d7d9e20910fb0be1ab0fb5baa80dd621",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@elia97/officina": "^0.23.0",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^4.1.12",
+    "fallow": "^3.54.0",
+    "lefthook": "^2.2.4",
+    "typescript": "6.0.3",
+    "vitest": "^4.1.12"
+  }
+}

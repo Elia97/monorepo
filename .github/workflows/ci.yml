@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  # Niente paths-ignore su pull_request: `ci` è un check obbligatorio nel ruleset, e un job
+  # saltato non riporta niente — la PR resta appesa su "Expected — Waiting for status".
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Niente `name:` qui: lo prenderebbe il check run, e il ruleset pretende il contesto `ci`,
+  # che è l'id del job.
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: read
+
+    # Gli stessi servizi di docker-compose.yml, uno per job: due corse in parallelo non si vedono.
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: monorepo
+          POSTGRES_PASSWORD: monorepo
+          POSTGRES_DB: monorepo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      rustfs:
+        image: rustfs/rustfs:1.0.4
+        env:
+          RUSTFS_ACCESS_KEY: monorepo
+          RUSTFS_SECRET_KEY: monorepo-sviluppo
+        ports:
+          - 9000:9000
+        options: >-
+          --health-cmd "curl -fsS http://127.0.0.1:9000/health"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    # Valori dei container qui sopra, che non esistono fuori dal job: nessuno è un segreto.
+    env:
+      DATABASE_URL: postgres://monorepo:monorepo@localhost:5432/monorepo
+      BETTER_AUTH_SECRET: chiave-di-prova-solo-per-la-ci-non-firma-niente
+      S3_ENDPOINT: http://localhost:9000
+      S3_BUCKET: monorepo-media
+      S3_ACCESS_KEY_ID: monorepo
+      S3_SECRET_ACCESS_KEY: monorepo-sviluppo
+      S3_PUBLIC_URL: http://localhost:9000/monorepo-media
+      API_URL: http://localhost:3000
+      VITE_API_URL: http://localhost:3000
+      TZ: UTC
+
+    steps:
+      - uses: Elia97/officina/actions/ci@v0.23.0
+        with:
+          migrate: db:migrate
+          database-url: ${{ env.DATABASE_URL }}
+
+  fallow:
+    name: fallow (review informativa)
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Elia97/officina/actions/review@v0.23.0

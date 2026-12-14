@@ -1,0 +1,41 @@
+# output di build
+dist/
+.vercel/
+*.tsbuildinfo
+# tipi generati da Astro
+.astro/
+
+# dipendenze
+node_modules/
+
+# log
+npm-debug.log*
+pnpm-debug.log*
+
+# variabili d'ambiente
+.env*
+# ...tranne l'elenco tracciato delle chiavi richieste (non contiene valori reali)
+!.env.example
+
+# file specifici di macOS
+.DS_Store
+
+# cartella di impostazioni di JetBrains
+.idea/
+
+# stato locale di fallow (analizzatore di codice morto)
+.fallow/
+
+# stato locale di Claude Code
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/plans/
+
+# coverage di vitest (input di `fallow audit`, mai committata)
+coverage/
+
+# PDF generati dai .md accanto, mai una fonte: il materiale del cliente sta fuori dal repo.
+docs/*.pdf
+
+# file temporanei di Office
+~$*

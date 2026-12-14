@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+pmOnFail: error
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  '@biomejs/biome': true
+minimumReleaseAgeExclude:
+  - '@elia97/officina@0.23.0'

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./packages/config/tsconfig.node.json",
+  "compilerOptions": {
+    "emitDeclarationOnly": true,
+    "outDir": "dist/tools",
+    "rootDir": "."
+  },
+  "include": ["vitest.config.ts", "vitest.setup.ts", "officina.config.ts"]
+}

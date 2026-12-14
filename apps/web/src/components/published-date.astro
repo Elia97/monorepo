@@ -1,0 +1,11 @@
+---
+import { formatDate } from '@/lib/format'
+
+interface Props {
+  publishedAt: string | null
+}
+
+const { publishedAt } = Astro.props
+---
+
+{publishedAt && <time datetime={publishedAt} class="text-muted-foreground text-sm">{formatDate(publishedAt)}</time>}

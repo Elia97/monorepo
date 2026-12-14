@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+
+  // Le porte dei moduli sono API per costruzione: esistono per essere importate da fuori, e senza
+  // dichiararle fallow le legge come codice che nessuno raggiunge.
+  "entry": [
+    "apps/api/src/modules/*/index.ts",
+
+    // I test sono entry per costruzione: nessuno li importa, li esegue il runner. Dedurli
+    // dal plugin di vitest lega il grafo di fallow alla forma di vitest.config.ts.
+    "**/*.test.ts",
+    "**/*.test.tsx",
+
+    // Bersaglio di un alias in vitest e non di un import: seguendo il codice non si arriva.
+    "apps/web/test/stubs/*.ts",
+
+    // Lo carica il runner come setupFile, non un import.
+    "apps/backoffice/test/setup.ts",
+
+    // L'ingresso della funzione di Vercel: lo raggiunge esbuild da apps/api/scripts/build-vercel.ts.
+    "apps/api/src/vercel.ts",
+
+    // `officina` lo cerca per nome nella radice e lo importa a runtime: nessun import lo raggiunge.
+    "officina.config.ts"
+  ],
+
+  // Il CRAP moltiplica la complessità per la mancanza di copertura, e la copertura di un file di
+  // test è zero per costruzione: vitest li esclude, perché nessuno testa i test. A copertura nulla
+  // il CRAP vale c²+c, quindi 110 è il punteggio di una ciclomatica di 10 ed è il primo segnalato:
+  // sotto restano cyclomatic e cognitive a presidiare i test, sopra si torna a guardare.
+  "health": {
+    "thresholdOverrides": [
+      {
+        "files": ["**/*.test.ts", "**/*.test.tsx"],
+        "maxCrap": 110,
+        "reason": "Nei test la copertura è zero per costruzione: il CRAP misurerebbe un'assenza voluta."
+      }
+    ]
+  },
+
+  // Gli strati dentro un modulo. Biome presidia l'altro asse, quello fra moduli diversi:
+  // insieme coprono le regole di dipendenza di docs/ARCHITECTURE.md.
+  "boundaries": {
+    "zones": [
+      { "name": "domain", "patterns": ["apps/api/src/modules/*/domain/**"] },
+      { "name": "application", "patterns": ["apps/api/src/modules/*/application/**"] },
+      { "name": "infrastructure", "patterns": ["apps/api/src/modules/*/infrastructure/**"] },
+      { "name": "http", "patterns": ["apps/api/src/modules/*/http/**"] }
+    ],
+    "rules": [
+      { "from": "domain", "allow": ["domain"] },
+      { "from": "application", "allow": ["domain", "application"] },
+      { "from": "infrastructure", "allow": ["domain", "application", "infrastructure"] },
+      { "from": "http", "allow": ["domain", "application", "http"] }
+    ]
+  }
+}
