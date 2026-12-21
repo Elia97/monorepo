@@ -66,7 +66,7 @@ jobs:
       TZ: UTC
 
     steps:
-      - uses: Elia97/officina/actions/ci@v0.23.0
+      - uses: Elia97/officina/actions/ci@v0.24.0
         with:
           migrate: db:migrate
           database-url: ${{ env.DATABASE_URL }}
@@ -76,4 +76,4 @@ jobs:
     if: ${{ !startsWith(github.head_ref, 'release-please--') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: Elia97/officina/actions/review@v0.23.0
+      - uses: Elia97/officina/actions/review@v0.24.0
