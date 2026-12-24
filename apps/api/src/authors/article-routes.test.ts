@@ -9,7 +9,7 @@ const json = (method: string, corpo: unknown) => ({
   body: JSON.stringify(corpo),
 })
 
-const conImmagine = (byte: Uint8Array, nome = 'foto.png') => {
+const conImmagine = (byte: Uint8Array<ArrayBuffer>, nome = 'foto.png') => {
   const form = new FormData()
   form.append('image', new File([byte], nome))
   return { method: 'PUT', body: form }
