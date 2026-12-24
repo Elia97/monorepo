@@ -69,7 +69,7 @@ senza commenti.
 1. Si importa il repository con Root Directory `apps/api`: preset Hono, il build è quello di
    `apps/api/vercel.json`. Lasciata a `./`, Vercel propone un progetto solo per tutte le app, che
    non è questo modello. Il nome proposto è quello del repository, e si corregge prima di confermare.
-2. In Settings: Node.js 24.x. La regione delle funzioni il pannello non la mostra: si imposta con la
+2. In Settings: Node.js 26.x. La regione delle funzioni il pannello non la mostra: si imposta con la
    CLI di Vercel, e vale dal deploy successivo.
 
    ```bash
@@ -107,7 +107,7 @@ senza commenti.
 | sito | `apps/web` | `ENABLE_EXPERIMENTAL_COREPACK=1`, `API_URL` = l'indirizzo dell'API |
 | back office | `apps/backoffice` | `ENABLE_EXPERIMENTAL_COREPACK=1`, `VITE_API_URL` = l'indirizzo dell'API |
 
-- Node.js 24.x su tutti e due, e la regione delle funzioni del sito con il comando del § 3.
+- Node.js 26.x su tutti e due, e la regione delle funzioni del sito con il comando del § 3.
 - Su Vercel una variabile entra solo nei deploy successivi: un progetto importato senza variabili
   pubblica subito un primo deploy, da ripubblicare dopo averle impostate. `VITE_API_URL` in più
   entra nel bundle: senza ripubblicare, il back office chiama l'indirizzo vecchio.
@@ -156,5 +156,11 @@ più si toglie in un rilascio successivo.
 - **La CI** usa le stesse immagini come service del job e passa a `actions/ci` di officina la
   migrazione da applicare prima dei test (`migrate: db:migrate`). Una variabile nuova che un test o
   la build leggono va anche nell'`env` del job.
+- **La versione di Node si cambia tutta insieme**: `.nvmrc`, che vale per la macchina e la CI;
+  `engines.node` nella radice e nelle tre app; `target` in `apps/api/scripts/build-vercel.ts`;
+  `@types/node`; `@astrojs/vercel`, che scrive il runtime delle funzioni del sito dal Node che
+  costruisce, se lo conosce. Vercel legge `engines` dal `package.json` più vicino alla Root Directory,
+  quindi quello della radice non arriva alle app, e lo fa vincere sull'impostazione del progetto. È
+  fissato alla major (`26.x`): un intervallo aperto sale da solo alla major dopo.
 - **Una variabile nuova** si aggiunge allo schema del suo `env.ts`, a `.env.example` con la sua
   ragione, alla tabella di questa guida e al progetto Vercel che la usa.

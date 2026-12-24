@@ -2,7 +2,7 @@ Template monorepo riutilizzabile (uso personale e freelance): API, sito e back o
 
 ## Stack
 
-Monorepo pnpm, TypeScript ovunque, Node 24.
+Monorepo pnpm, TypeScript ovunque, Node 26.
 
 | | |
 | --- | --- |

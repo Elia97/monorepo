@@ -4,7 +4,7 @@
   "type": "module",
   "version": "0.0.0",
   "engines": {
-    "node": ">=24.0.0"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "docker compose up -d --wait && pnpm -r --parallel dev",
@@ -43,7 +43,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@elia97/officina": "^0.24.0",
-    "@types/node": "^24.19.4",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.12",
     "fallow": "^3.54.0",
     "lefthook": "^2.2.4",
