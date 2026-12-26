@@ -26,7 +26,7 @@
     "check:routes": "officina check routes",
     "check:roadmap": "officina check roadmap",
     "audit:diff": "fallow audit --coverage coverage/coverage-final.json",
-    "review": "fallow review --brief",
+    "audit:brief": "fallow review --brief",
     "doctor": "officina doctor",
     "gate": "officina gate",
     "db:generate": "pnpm --filter @monorepo/api db:generate",
