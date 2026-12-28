@@ -18,8 +18,8 @@ importers:
         specifier: ^21.3.0
         version: 21.3.0
       '@elia97/officina':
-        specifier: ^0.24.0
-        version: 0.24.0(@biomejs/biome@2.6.11)(@types/node@26.6.12)(sharp@0.35.6(@types/node@26.6.12))
+        specifier: ^0.26.5
+        version: 0.26.5(@biomejs/biome@2.6.11)(@types/node@26.6.12)(sharp@0.35.6(@types/node@26.6.12))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -961,8 +961,8 @@ packages:
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
 
-  '@elia97/officina@0.24.0':
-    resolution: {integrity: sha512-LTX2cpcvP8Oc6Aqhpa1+53EG8PnSfDid6gEfI/DwfZPJOo4u5gnPoLaFSiwa8p5F+u6CBZmQkCEqcOO4eBwZ3A==}
+  '@elia97/officina@0.26.5':
+    resolution: {integrity: sha512-oM6Xerhhage4Zy5oL+7pkr17KYSv29ciltCrVKdb3OMAbvIf8mRuI04tLsdfR6Kqrs0HQM0MXMQmN7GX25cjMw==}
     engines: {node: '>=24.2.0'}
     hasBin: true
     peerDependencies:
@@ -5845,7 +5845,7 @@ snapshots:
 
   '@drizzle-team/brocli@0.10.2': {}
 
-  '@elia97/officina@0.24.0(@biomejs/biome@2.6.11)(@types/node@26.6.12)(sharp@0.35.6(@types/node@26.6.12))':
+  '@elia97/officina@0.26.5(@biomejs/biome@2.6.11)(@types/node@26.6.12)(sharp@0.35.6(@types/node@26.6.12))':
     dependencies:
       '@biomejs/biome': 2.6.11
       plop: 4.0.5(@types/node@26.6.12)
