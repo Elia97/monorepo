@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@monorepo/api": "workspace:*",
-    "hono": "^4.13.5"
+    "hono": "^4.13.28"
   },
   "devDependencies": {
     "@monorepo/config": "workspace:*"

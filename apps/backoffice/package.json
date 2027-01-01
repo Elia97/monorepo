@@ -15,9 +15,9 @@
     "@monorepo/api-client": "workspace:*",
     "@monorepo/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/react-query": "^5.102.8",
-    "@tanstack/react-router": "^1.170.32",
-    "better-auth": "^1.7.2",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-router": "^1.172.1",
+    "better-auth": "^1.7.32",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tailwindcss": "^4.3.3",
@@ -25,13 +25,13 @@
   },
   "devDependencies": {
     "@monorepo/config": "workspace:*",
-    "@tanstack/router-plugin": "^1.168.35",
+    "@tanstack/router-plugin": "^1.170.3",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.2.18",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.7",
-    "@vitejs/plugin-react": "^6.1.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "happy-dom": "^20.14.0",
     "typescript": "6.0.3",
-    "vite": "^8.2.2"
+    "vite": "^8.4.6"
   }
 }
